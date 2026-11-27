@@ -2,351 +2,380 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="《少年战将》官方支持页面：游戏介绍、意见反馈、用户协议与隐私政策">
-<title>少年战将 · 支持与协议</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>霓城三分 · 游戏简介</title>
 <style>
   :root {
-    --ink: #2b2622;
-    --ink-soft: #5c534a;
-    --paper: #f7f4ee;
-    --card: #fffdf9;
-    --red: #8c2f26;
-    --red-deep: #6e2119;
-    --gold: #a67c2e;
-    --line: #e5ddce;
+    --ink: #16181d;
+    --ink-soft: #4a4f5a;
+    --ink-faint: #7d8494;
+    --line: #e4e7ee;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --accent: #d8455f;
+    --accent-2: #2f6fed;
+    --neon: linear-gradient(120deg, #ff5f7e 0%, #b45cff 45%, #3fa9ff 100%);
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 8px 28px rgba(20, 24, 40, .07);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--paper);
+    margin: 0;
+    background: var(--bg);
     color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 16px;
     line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
   }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 96px; }
 
-  /* ===== 顶部 ===== */
-  .hero {
-    background: linear-gradient(160deg, var(--red-deep), var(--red) 55%, #a4432f);
-    color: #f5e9d0;
-    padding: 56px 20px 44px;
-    text-align: center;
+  header.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 56px 44px 44px;
+    background:
+      radial-gradient(900px 420px at 88% -20%, rgba(63,169,255,.28), transparent 62%),
+      radial-gradient(700px 380px at 6% 120%, rgba(255,95,126,.24), transparent 60%),
+      #10121a;
+    color: #eef2ff;
+    box-shadow: var(--shadow);
+    margin-bottom: 36px;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,.022) 0 1px, transparent 1px 4px);
+    pointer-events: none;
   }
   .hero h1 {
-    font-size: 34px;
-    letter-spacing: 10px;
-    text-indent: 10px; /* 抵消末字间距，保持视觉居中 */
-    font-weight: 700;
+    margin: 0 0 10px;
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 800;
+    letter-spacing: .04em;
+    line-height: 1.15;
+    background: var(--neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .hero p {
-    margin-top: 10px;
-    font-size: 15px;
-    opacity: .85;
-    letter-spacing: 2px;
+  .hero .en {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 13px;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: rgba(238, 242, 255, .55);
   }
-
-  /* ===== 导航 ===== */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(43, 38, 34, .96);
-    backdrop-filter: blur(8px);
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    padding: 8px 12px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  nav a {
-    color: #d8cdb8;
-    text-decoration: none;
-    font-size: 14px;
+  .hero p.tagline { margin: 0 0 26px; max-width: 560px; font-size: 16px; color: rgba(238, 242, 255, .8); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 1; }
+  .chip {
     padding: 6px 14px;
     border-radius: 999px;
-    white-space: nowrap;
-    transition: background .2s, color .2s;
+    font-size: 13px;
+    letter-spacing: .02em;
+    color: #dbe4ff;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .14);
+    backdrop-filter: blur(6px);
   }
-  nav a:hover, nav a:active { background: rgba(255, 255, 255, .12); color: #fff; }
 
-  /* ===== 主体 ===== */
-  main { max-width: 860px; margin: 0 auto; padding: 36px 18px 60px; }
-  section { margin-bottom: 56px; scroll-margin-top: 64px; }
-  h2 {
-    font-size: 22px;
-    color: var(--red);
-    padding-left: 14px;
-    border-left: 4px solid var(--gold);
-    margin-bottom: 18px;
-    letter-spacing: 1px;
-  }
-  h3 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); }
-  p, li { color: var(--ink-soft); font-size: 15px; }
-  p { margin-bottom: 10px; }
-  ol, ul { padding-left: 22px; margin-bottom: 12px; }
-  li { margin-bottom: 6px; }
-
-  .card {
+  section.card {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 1px 4px rgba(43, 38, 34, .05);
+    border-radius: var(--radius);
+    padding: 34px 38px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
   }
+  h2 {
+    position: relative;
+    margin: 0 0 22px;
+    padding-left: 16px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+  h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .22em;
+    bottom: .18em;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--neon);
+  }
+  h3 { margin: 30px 0 12px; font-size: 17px; font-weight: 700; color: var(--ink); }
+  h3:first-of-type { margin-top: 6px; }
+  p { margin: 0 0 14px; color: var(--ink-soft); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); font-weight: 700; }
 
-  /* 游戏信息表 */
-  .info-table { width: 100%; border-collapse: collapse; }
-  .info-table th, .info-table td {
+  table.info { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+  table.info th, table.info td {
+    padding: 13px 18px;
     text-align: left;
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
     vertical-align: top;
+    border-bottom: 1px solid var(--line);
   }
-  .info-table th { color: var(--ink); font-weight: 600; white-space: nowrap; width: 96px; }
-  .info-table td { color: var(--ink-soft); }
+  table.info tr:last-child th, table.info tr:last-child td { border-bottom: none; }
+  table.info th {
+    width: 32%;
+    font-weight: 600;
+    color: var(--ink-faint);
+    background: #fafbfe;
+    white-space: nowrap;
+    border-right: 1px solid var(--line);
+  }
+  table.info tr:first-child th { border-top-left-radius: 12px; }
+  table.info tr:first-child td { border-top-right-radius: 12px; }
+  table.info tr:last-child th { border-bottom-left-radius: 12px; }
+  table.info tr:last-child td { border-bottom-right-radius: 12px; }
+  table.info td { color: var(--ink-soft); }
 
-  /* 反馈表单 */
-  .field { margin-bottom: 16px; }
-  .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
-  .field label .req { color: var(--red); }
-  select, textarea, input {
-    width: 100%;
-    font: inherit;
-    font-size: 15px;
-    color: var(--ink);
-    background: #fff;
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+  .feature {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: #fafbfe;
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 10px 12px;
-    outline: none;
-    transition: border-color .2s;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  select:focus, textarea:focus, input:focus { border-color: var(--gold); }
-  textarea { min-height: 120px; resize: vertical; }
-  .hint { font-size: 13px; color: #9b9082; margin-top: 6px; }
-  .btn {
+  .feature:hover { transform: translateY(-2px); border-color: #cfd6e6; box-shadow: 0 6px 18px rgba(20, 24, 40, .07); }
+  .feature .t { display: block; margin-bottom: 4px; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .feature .t::before {
+    content: "";
     display: inline-block;
-    background: var(--red);
-    color: #f5e9d0;
-    border: none;
-    border-radius: 999px;
-    padding: 12px 34px;
-    font-size: 16px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: background .2s;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 2px;
+    background: var(--neon);
+    vertical-align: 1px;
   }
-  .btn:hover { background: var(--red-deep); }
-  .mail-line {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px dashed var(--line);
-    font-size: 14px;
+  .feature .d { font-size: 14px; line-height: 1.65; color: var(--ink-faint); }
+
+  ol.terms, ul.plain { margin: 0; padding-left: 0; list-style: none; }
+  ol.terms { counter-reset: term; }
+  ol.terms > li {
+    counter-increment: term;
+    position: relative;
+    padding: 12px 0 12px 44px;
+    border-bottom: 1px dashed var(--line);
     color: var(--ink-soft);
+    font-size: 15px;
   }
-  .mail-line a { color: var(--red); font-weight: 600; text-decoration: none; }
-  .mail-line a:hover { text-decoration: underline; }
-
-  /* 条款编号 */
-  .clause-title { font-weight: 600; color: var(--ink); }
-  .doc-meta {
-    font-size: 14px;
-    color: #9b9082;
-    border-top: 1px solid var(--line);
-    margin-top: 18px;
-    padding-top: 12px;
-  }
-
-  /* 页脚 */
-  footer {
-    background: var(--ink);
-    color: #b0a795;
-    text-align: center;
-    padding: 26px 20px;
+  ol.terms > li:last-child { border-bottom: none; }
+  ol.terms > li::before {
+    content: counter(term);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #eef1f9;
+    color: var(--ink);
     font-size: 13px;
-    letter-spacing: 1px;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
   }
-  footer .dot { margin: 0 8px; opacity: .5; }
+  ul.plain > li { position: relative; padding: 7px 0 7px 22px; color: var(--ink-soft); font-size: 15px; }
+  ul.plain > li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1.05em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+  }
+
+  .meta {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    background: #f2f4fa;
+    border: 1px solid var(--line);
+  }
+  .fill {
+    color: #c2410c;
+    background: #fff3e6;
+    border-radius: 4px;
+    padding: 0 4px;
+    font-weight: 600;
+  }
+  .contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #fff5f7, #f4f7ff);
+    border: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .contact .k { color: var(--ink-faint); font-size: 14px; }
+
+  .notice {
+    margin-top: 8px;
+    padding: 26px 30px;
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, rgba(255,95,126,.07), rgba(63,169,255,.07));
+    border: 1px solid #e7dbe6;
+  }
+  .notice h3 { margin: 0 0 14px; font-size: 16px; color: var(--accent); }
+  .notice ol { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 14.5px; }
+  .notice li { margin-bottom: 10px; }
+  .notice li:last-child { margin-bottom: 0; }
+
+  footer.page { margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--ink-faint); letter-spacing: .06em; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 24px 16px 64px; }
+    section.card { padding: 26px 22px; border-radius: 14px; }
+    header.hero { padding: 40px 26px 34px; border-radius: 18px; }
+    .features { grid-template-columns: 1fr; }
+    table.info th { width: 38%; padding: 11px 12px; font-size: 14px; }
+    table.info td { padding: 11px 12px; font-size: 14px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12.5pt; }
+    .wrap { max-width: none; padding: 0; }
+    header.hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section.card { box-shadow: none; border-color: #ddd; page-break-inside: avoid; margin-bottom: 14px; }
+    .feature:hover { transform: none; box-shadow: none; }
+    .notice { page-break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header class="hero">
-  <h1>少年战将</h1>
-  <p>执山河图 · 契神兽 · 唤醒三国灵将</p>
-</header>
+  <header class="hero">
+    <h1>霓城三分</h1>
+    <span class="en">Nihong Sanguo</span>
+    <p class="tagline">三国群像 × 现代都市 × 单机策略卡牌。在乱局中的沿海都市「霓城」，接手一家街区事务所，决定这座城市的未来。</p>
+    <div class="chips">
+      <span class="chip">单机 · 完全离线</span>
+      <span class="chip">5v5 回合制卡牌</span>
+      <span class="chip">剧情驱动</span>
+      <span class="chip">iOS 横屏</span>
+    </div>
+  </header>
 
-<nav>
-  <a href="#game">游戏信息</a>
-  <a href="#feedback">意见反馈</a>
-  <a href="#terms">用户协议</a>
-  <a href="#privacy">隐私政策</a>
-</nav>
-
-<main>
-
-  <!-- ============ 游戏信息 ============ -->
-  <section id="game">
+  <section class="card">
     <h2>游戏信息</h2>
-    <div class="card">
-      <table class="info-table">
-        <tr><th>游戏名称</th><td>少年战将</td></tr>
-        <tr><th>游戏类型</th><td>三国题材 · 回合策略 · 卡牌养成</td></tr>
-        <tr><th>当前版本</th><td>1.0.0</td></tr>
-        <tr><th>支持平台</th><td>iPhone / iPad（iOS 15.0 及以上）</td></tr>
-        <tr><th>游戏简介</th><td>灵脉失衡，妖气侵染三国。执掌山河图的少年，与曹操、关羽、赵云、周瑜等三国名将缔结灵契，借神兽之力，在回合博弈中重定乱世乾坤。纯单机制作，无需联网，无内购，无广告。</td></tr>
-      </table>
+    <table class="info">
+      <tbody>
+        <tr><th>游戏名称</th><td>霓城三分（Nihong Sanguo）</td></tr>
+        <tr><th>游戏类型</th><td>三国群像 × 现代都市 × 单机策略卡牌</td></tr>
+        <tr><th>平台</th><td>iOS（iPhone）</td></tr>
+        <tr><th>运行模式</th><td>本地单机，核心内容完全离线，无需注册账号</td></tr>
+        <tr><th>玩法形式</th><td>五人对五人回合制卡牌战斗，剧情驱动</td></tr>
+        <tr><th>内容量</th><td>5 幕主线 / 25 个城市场景 / 100 个主线关卡 / 25 个高难挑战</td></tr>
+        <tr><th>可玩角色</th><td>30 名，每人 3 张专属技能牌</td></tr>
+        <tr><th>存档</th><td>3 个独立档案槽，自动保存，支持导出备份</td></tr>
+        <tr><th>付费设计</th><td>无抽卡、无体力、无每日签到、无付费复活</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>游戏简介</h2>
+    <p>《霓城三分》是一款单机策略卡牌游戏。故事发生在架空沿海都市「霓城」，一次大规模系统停机让城市陷入混乱，三股势力——掌握科技与资本的<strong>玄曜集团</strong>、扎根老街的<strong>义联社</strong>、控制港口的<strong>江潮会</strong>——为争夺城市秩序针锋相对。</p>
+    <p>你将接手一家濒临解散的街区事务所，从解决一条老街的纠纷开始，招募三国人物的都市化身，构筑五人卡牌小队，用有限的行动点打出流派分明的组合，攻克二十五个城市战区，最终在城市议会厅决定霓城的未来。</p>
+
+    <h3>核心特色</h3>
+    <div class="features">
+      <div class="feature">
+        <span class="t">策略优先</span>
+        <span class="d">失败后靠调整阵容、更换战术、优化出牌顺序取胜，而非数值碾压。</span>
+      </div>
+      <div class="feature">
+        <span class="t">单机节奏</span>
+        <span class="d">不设体力、签到、抽卡和离线等待，想玩就玩，玩完就停。</span>
+      </div>
+      <div class="feature">
+        <span class="t">信息透明</span>
+        <span class="d">首领阶段、环境规则、状态效果全部公开，胜负取决于决策。</span>
+      </div>
+      <div class="feature">
+        <span class="t">三国群像</span>
+        <span class="d">桃园结义、空城计、赤壁之战等经典，以现代都市的方式重新演绎。</span>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 意见反馈 ============ -->
-  <section id="feedback">
+  <section class="card">
     <h2>意见反馈</h2>
-    <div class="card">
-      <p>游玩中遇到问题，或对游戏有任何建议？欢迎通过邮件告诉我们。填写下方内容并点击发送，将自动唤起您的邮件应用（请确保设备已配置邮件账户）。</p>
-      <form id="feedback-form" style="margin-top:18px">
-        <div class="field">
-          <label for="fb-type">反馈类型 <span class="req">*</span></label>
-          <select id="fb-type" required>
-            <option value="问题反馈">问题反馈（Bug / 异常）</option>
-            <option value="玩法建议">玩法建议</option>
-            <option value="平衡性反馈">平衡性反馈</option>
-            <option value="其他">其他</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="fb-content">反馈内容 <span class="req">*</span></label>
-          <textarea id="fb-content" required placeholder="请详细描述您遇到的问题或建议，例如：在哪个界面、做了什么操作、出现了什么现象……"></textarea>
-        </div>
-        <div class="field">
-          <label for="fb-contact">联系方式（选填）</label>
-          <input type="text" id="fb-contact" placeholder="如需回复，请留下您的邮箱或其他联系方式">
-        </div>
-        <button type="submit" class="btn">发送反馈</button>
-      </form>
-      <p class="mail-line">也可以直接发送邮件至：<a id="mail-link" href="mailto:feedback@example.com">feedback@example.com</a></p>
+    <p>如有问题、建议或发现 Bug，请通过以下方式联系我们：</p>
+    <div class="contact">
+      <span class="k">邮箱</span>
+      <span><span class="fill">Whiteameli639@gmail.com</span></span>
     </div>
+    <p style="margin-top:16px;">我们会认真阅读每一条反馈，并在后续版本中持续改进游戏体验。</p>
   </section>
 
-  <!-- ============ 用户协议 ============ -->
-  <section id="terms">
+  <section class="card">
     <h2>用户协议</h2>
-    <div class="card">
-      <p class="clause-title">一、协议的接受</p>
-      <p>欢迎您游玩《少年战将》（以下简称「本游戏」）。本协议是您与本游戏开发方（以下简称「我们」）之间关于下载、安装、使用本游戏所订立的协议。<strong>您开始使用本游戏，即视为您已阅读并同意接受本协议的全部内容。</strong>若您不同意本协议，请停止使用并卸载本游戏。</p>
-
-      <p class="clause-title">二、游戏服务说明</p>
-      <p>1. 本游戏为单机游戏，游戏内容在您的设备本地运行，无需联网即可游玩。</p>
-      <p>2. 本游戏不提供账号注册、网络对战、社交等联网功能，不包含任何内购或付费项目。</p>
-      <p>3. 我们可能通过发布新版本的方式对游戏内容进行更新、修复或调整，新版本将替代旧版本继续适用本协议。</p>
-
-      <p class="clause-title">三、用户行为规范</p>
-      <p>您在使用本游戏时应遵守法律法规及公序良俗，不得：</p>
-      <ol>
-        <li>对游戏进行反向工程、反编译、反汇编，或以其他方式试图获取游戏源代码；</li>
-        <li>使用外挂、作弊工具或利用游戏漏洞获取不正当利益；</li>
-        <li>将游戏内容用于任何商业用途或二次分发；</li>
-        <li>以任何方式损害我们的合法权益。</li>
-      </ol>
-
-      <p class="clause-title">四、知识产权</p>
-      <p>本游戏的软件代码、美术素材、音乐音效、文案、角色形象等所有内容的知识产权均归我们或相应权利人所有，受法律保护。未经书面许可，任何人不得复制、传播或用于商业目的。</p>
-
-      <p class="clause-title">五、游戏数据与存档</p>
-      <p>1. 您的游戏进度与设置数据仅保存在您的设备本地（详见《隐私政策》）。</p>
-      <p>2. 卸载本游戏将同时删除本地存档，且无法恢复；更换设备也无法转移存档。请您知悉并妥善安排。</p>
-      <p>3. 因设备故障、系统升级、误删等非我方原因造成的存档丢失，我们不承担责任，但将尽力通过版本更新提供更完善的存档保护。</p>
-
-      <p class="clause-title">六、免责声明</p>
-      <p>本游戏按「现状」提供。在法律允许的最大范围内，我们不对因设备故障、操作系统问题、不可抗力或其他非我方原因导致的使用中断或数据损失承担责任。</p>
-
-      <p class="clause-title">七、未成年人保护</p>
-      <p>1. 本游戏适合 12 周岁以上用户游玩。未成年人应在监护人指导下使用。</p>
-      <p>2. 本游戏不含内购项目，不存在未成年人消费问题；未成年人请合理安排游戏时间，避免过度沉迷。</p>
-
-      <p class="clause-title">八、协议的变更与终止</p>
-      <p>1. 我们有权根据需要不时修订本协议，修订后的协议将随游戏更新或在本页面公布，公布即生效。</p>
-      <p>2. 您可随时卸载本游戏以终止本协议；卸载后，您应停止以任何方式使用本游戏。</p>
-
-      <p class="clause-title">九、法律适用与争议解决</p>
-      <p>本协议的订立、执行与解释适用中华人民共和国法律。因本协议产生的争议，双方应友好协商解决；协商不成的，任何一方均可向我们所在地有管辖权的人民法院提起诉讼。</p>
-
-      <p class="clause-title">十、联系我们</p>
-      <p>对本协议有任何疑问，请通过页面上方的「意见反馈」邮箱与我们联系。</p>
-
-      <p class="doc-meta">版本：v1.0 &nbsp;·&nbsp; 生效日期：2026 年 10 月 22 日</p>
-    </div>
+    <span class="meta"><strong>最后更新：</strong><span class="fill">（填写日期）</span></span>
+    <p>欢迎使用《霓城三分》（以下简称“本游戏”）。使用本游戏即表示你同意以下条款：</p>
+    <ol class="terms">
+      <li><strong>账号与使用</strong>：本游戏为单机游戏，无需注册账号。游戏内进度保存在设备本地，删除应用可能导致存档丢失，请及时使用导出功能备份。</li>
+      <li><strong>许可范围</strong>：本游戏授予你个人、非商业用途的使用许可，不得复制、修改、逆向工程或用于商业用途。</li>
+      <li><strong>用户行为</strong>：不得对游戏进行破解、修改存档后传播，或利用游戏从事违法活动。</li>
+      <li><strong>内容声明</strong>：本游戏为架空剧情，人物、组织与现实世界无关。游戏内购一经确认，除法律另有规定外不予退款。</li>
+      <li><strong>服务变更</strong>：我们可能对游戏内容进行更新或调整，并有权在法律允许范围内修订本协议，修订后将通过游戏内公告告知。</li>
+      <li><strong>适用法律</strong>：本协议受<span class="fill">（填写你的所属地区，如“中华人民共和国法律”）</span>管辖。如条款与法律冲突，以法律规定为准。</li>
+    </ol>
+    <p style="margin-top:16px;">如不同意本协议，请停止使用本游戏。</p>
   </section>
 
-  <!-- ============ 隐私政策 ============ -->
-  <section id="privacy">
+  <section class="card">
     <h2>隐私政策</h2>
-    <div class="card">
-      <p>我们非常重视您的个人隐私。本政策说明《少年战将》对用户信息的处理方式。<strong>请放心：本游戏不收集、不上传、不共享您的任何个人数据。</strong></p>
+    <span class="meta"><strong>最后更新：</strong><span class="fill">2026-11-27</span></span>
+    <p>我们高度重视你的隐私。《霓城三分》是一款<strong>完全离线的单机游戏</strong>，本政策说明我们如何处理数据：</p>
 
-      <p class="clause-title">一、我们收集哪些信息</p>
-      <p>本游戏为纯单机应用，不要求注册账号，不收集您的姓名、邮箱、电话、位置等任何个人身份信息，也不收集设备标识符、使用行为等分析类数据。</p>
+    <h3>我们收集哪些信息</h3>
+    <ul class="plain">
+      <li><strong>不收集</strong>：本游戏不要求注册账号，不收集你的姓名、手机号、通讯录、照片等个人信息。</li>
+      <li><strong>游戏数据</strong>：游戏进度、设置等数据仅保存在你的设备本地。</li>
+      <li><strong>匿名诊断</strong>（如有）：如使用 Apple 提供的匿名崩溃诊断功能，相关数据由 Apple 依据其隐私政策处理，我们不获取可识别个人身份的信息。</li>
+    </ul>
 
-      <p class="clause-title">二、本地数据存储</p>
-      <p>您的游戏进度、设置与偏好仅以本地文件形式保存在您设备的应用沙盒目录中：</p>
-      <ul>
-        <li>这些数据<strong>不会</strong>被上传到任何服务器；</li>
-        <li>除您主动通过「意见反馈」发送邮件外，游戏<strong>不会</strong>主动发起任何网络数据传输；</li>
-        <li>卸载本游戏时，系统将自动删除这些本地数据。</li>
-      </ul>
+    <h3>第三方服务</h3>
+    <ul class="plain">
+      <li>游戏内购由 Apple 处理，支付信息不经过我们。</li>
+      <li>我们不会出售、出租或与第三方共享你的个人信息。</li>
+    </ul>
 
-      <p class="clause-title">三、权限使用</p>
-      <p>本游戏未申请相机、麦克风、相册、定位、通讯录等任何敏感权限，仅使用运行游戏所必需的基础能力。</p>
+    <h3>数据安全与删除</h3>
+    <ul class="plain">
+      <li>你可以随时在系统设置中删除应用及本地数据，或使用游戏内导出/导入功能自行管理存档。</li>
+    </ul>
 
-      <p class="clause-title">四、第三方服务</p>
-      <p>本游戏不集成任何广告、统计、追踪或社交 SDK，不与任何第三方共享数据。</p>
+    <h3>未成年人</h3>
+    <p>本游戏不含在线社交功能，不收集未成年人个人信息。建议家长依据系统“屏幕使用时间”功能管理未成年人游玩。</p>
 
-      <p class="clause-title">五、儿童隐私</p>
-      <p>本游戏面向 12 周岁以上用户。由于我们不收集任何用户数据，未成年人的隐私不会经由本游戏被收集或处理。若监护人发现任何问题，欢迎通过反馈邮箱与我们联系。</p>
-
-      <p class="clause-title">六、政策变更</p>
-      <p>若未来版本引入新的功能导致数据处理方式发生变化，我们将在本页面及时更新政策并以显著方式提示您。</p>
-
-      <p class="clause-title">七、联系我们</p>
-      <p>对本政策有任何疑问，请通过页面上方的「意见反馈」邮箱与我们联系，我们将在合理期限内回复。</p>
-
-      <p class="doc-meta">版本：v1.0 &nbsp;·&nbsp; 生效日期：2026 年 10 月 22 日</p>
-    </div>
+    <h3>联系我们</h3>
+    <p>如有隐私相关问题，请联系：<span class="fill">Whiteameli639@gmail.com</span></p>
   </section>
 
-</main>
+  <footer class="page">霓城三分 · Nihong Sanguo — 三国群像 × 现代都市 × 单机策略卡牌</footer>
 
-<footer>
-  © 2026 少年战将<span class="dot">·</span>用户协议与隐私政策<span class="dot">·</span>support.html
-</footer>
-
-<script>
-  // TODO（上线前必改）：将下列两处邮箱替换为您的真实反馈邮箱
-  var SUPPORT_EMAIL = 'feedback@example.com';
-
-  var mailLink = document.getElementById('mail-link');
-  mailLink.href = 'mailto:' + SUPPORT_EMAIL;
-  mailLink.textContent = SUPPORT_EMAIL;
-
-  document.getElementById('feedback-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var type = document.getElementById('fb-type').value;
-    var content = document.getElementById('fb-content').value.trim();
-    var contact = document.getElementById('fb-contact').value.trim();
-    if (!content) { alert('请填写反馈内容'); return; }
-
-    var subject = '【少年战将】' + type;
-    var body = '反馈内容：\n' + content + '\n';
-    if (contact) body += '\n联系方式：' + contact;
-    body += '\n\n设备信息（请补充，便于定位问题）：\n机型：\n系统版本：\n游戏版本：1.0.0';
-
-    location.href = 'mailto:' + SUPPORT_EMAIL +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body);
-  });
-</script>
-
+</div>
 </body>
 </html>
